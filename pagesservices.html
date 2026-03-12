@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestion des Données, IA & Cloud Data — VISEO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #001C21;
+    --dark-2: #002C35;
+    --green: #3DFFA0;
+    --green-hover: #00E882;
+    --white: #FFFFFF;
+    --off-white: #F7F8F6;
+    --text: #1A1A1A;
+    --text-muted: #6B7280;
+    --border: #E5E7EB;
+    --border-dark: rgba(255,255,255,0.08);
+    --nav-height: 64px;
+    --max-w: 1200px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─────────────────────────────────────────
+     NAV
+  ───────────────────────────────────────── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--dark);
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    gap: 40px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-decoration: none;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .nav-logo-sep {
+    width: 1px; height: 18px;
+    background: rgba(255,255,255,0.25);
+  }
+  .nav-logo small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9.5px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 13.5px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links .active {
+    background: var(--green);
+    color: var(--dark);
+    font-weight: 600;
+    border-radius: 100px;
+  }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-lang {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  /* ─────────────────────────────────────────
+     BREADCRUMB
+  ───────────────────────────────────────── */
+  .breadcrumb {
+    padding: 14px 48px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.4);
+    border-bottom: 1px solid var(--border-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--dark);
+  }
+  .breadcrumb a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.15s; }
+  .breadcrumb a:hover { color: rgba(255,255,255,0.85); }
+  .breadcrumb span { color: rgba(255,255,255,0.18); }
+
+  /* ─────────────────────────────────────────
+     1. HERO
+  ───────────────────────────────────────── */
+  .hero {
+    background: var(--dark);
+    padding: 72px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -60px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,140,200,0.14) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: 10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(61,255,160,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 20px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--green);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4.5vw, 54px);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.12;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+  .hero-intro {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 36px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 13px 24px;
+    border-radius: 4px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--green-hover); transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 13px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+  /* Hero right: context/challenge cards */
+  .hero-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .hero-card-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+  .hero-card p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+
+  /* Hero stat strip */
+  .hero-stats {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding-top: 52px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .hero-stat {
+    padding: 0 32px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-stat:first-child { padding-left: 0; }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .hero-stat-num em {
+    font-style: normal;
+    color: var(--green);
+  }
+  .hero-stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.4;
+  }
+
+  /* ─────────────────────────────────────────
+     2. PRÉSENTATION SERVICE
+  ───────────────────────────────────────── */
+  .presentation {
+    padding: 96px 48px;
+    background: var(--white);
+  }
+  .presentation-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .presentation-text {}
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dark);
+    margin-bottom: 18px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 20px; height: 2px;
+    background: var(--green);
+  }
+  .presentation-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .presentation-text p {
+    font-size: 16px;
+    color: #3C3C3C;
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+  .presentation-text p:last-of-type { margin-bottom: 28px; }
+  .badge-partner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+  .badge-partner strong { color: var(--dark); font-weight: 600; }
+  .badge-icon {
+    width: 32px; height: 32px;
+    background: var(--dark);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--green);
+    font-size: 14px;
+  }
+
+  /* Presentation image */
+  .presentation-visual {
+    position: relative;
+  }
+  .img-block {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(145deg, var(--dark) 0%, #00404F 45%, #002C38 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .img-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 22px,
+      rgba(255,255,255,0.02) 22px, rgba(255,255,255,0.02) 44px
+    );
+  }
+  .img-block-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,0.2);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .img-block-inner svg { opacity: 0.25; }
+  .presentation-visual-tag {
+    position: absolute;
+    bottom: -16px;
+    right: 24px;
+    background: var(--green);
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  /* ─────────────────────────────────────────
+     3. SOUS-SERVICES (ACCORDION)
+  ───────────────────────────────────────── */
+  .offers {
+    padding: 96px 48px;
+    background: var(--off-white);
+    border-top: 1px solid var(--border);
+  }
+  .offers-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+  .offers-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    margin-bottom: 56px;
+    align-items: end;
+  }
+  .offers-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+  .offers-header-right {
+    font-size: 15.5px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    padding-bottom: 4px;
+  }
+
+  /* Offers 2-col layout: image left, accordion right */
+  .offers-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .offers-image {
+    position: relative;
+    overflow: hidden;
+  }
+  .offers-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .offers-list {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--border);
+  }
+  .offer-item {
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+  }
+  .offer-item:last-child { border-bottom: none; }
+
+  /* Remove old image-col styles — no longer used */
+  .offer-img-col { display: none; }
+  .offer-right-col { display: contents; }
+
+  .offer-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+    flex: 1;
+  }
+  .offer-header:hover { background: #F0FFF8; }
+  .offer-item.open .offer-header { background: #F0FFF8; }
+  .offer-num {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--dark);
+    width: 22px; height: 22px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .offer-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dark);
+    flex: 1;
+    letter-spacing: -0.2px;
+    line-height: 1.35;
+  }
+  .offer-arrow {
+    width: 30px; height: 30px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    transition: background 0.15s, border-color 0.15s, transform 0.25s;
+    flex-shrink: 0;
+  }
+  .offer-item.open .offer-arrow {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: var(--green);
+    transform: rotate(45deg);
+  }
+
+  .offer-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+  }
+  .offer-item.open .offer-body { grid-template-rows: 1fr; }
+  .offer-body-inner { overflow: hidden; }
+  .offer-body-content {
+    padding: 0 24px 24px 52px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+  .offer-body-text {
+    font-size: 14.5px;
+    color: #444;
+    line-height: 1.7;
+  }
+  .offer-body-text ul {
+    margin-top: 12px;
+    padding-left: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .offer-body-text ul li {
+    font-size: 13.5px;
+    color: #555;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .offer-body-text ul li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px;
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+  }
+  .offer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--green);
+    padding-bottom: 2px;
+    align-self: flex-start;
+    transition: color 0.15s, gap 0.15s;
+  }
+  .offer-link:hover { color: #007A50; gap: 12px; }
+
+  /* ─────────────────────────────────────────
+     4. MÉTHODE D'ACCOMPAGNEMENT
+  ───────────────────────────────────────── */
+  .method {
+    padding: 96px 48px;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .method::before {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: 5%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(61,255,160,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .method-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    position: relative;
+  }
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr 460px;
+    gap: 80px;
+    align-items: center;
+  }
+  .method-left h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.18;
+    margin-bottom: 16px;
+  }
+  .method-left > p {
+    font-size: 15.5px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+  .method-steps { display: none; }
+  .method-step {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    transition: background 0.15s;
+  }
+  .method-step:last-child { border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .method-step-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.12);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 32px;
+    padding-top: 2px;
+  }
+  .method-step-content {}
+  .method-step-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--green);
+    border: 1px solid rgba(61,255,160,0.25);
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+  }
+  .method-step h3 {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .method-step p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+  .method-step-icon { display: none; }
+  .method-cta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  /* Method right — image block matching .presentation-visual style */
+  .method-visual {
+    position: relative;
+  }
+  .method-img-block {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(145deg, #002C38 0%, #005060 45%, #001C28 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .method-img-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 22px,
+      rgba(255,255,255,0.02) 22px, rgba(255,255,255,0.02) 44px
+    );
+  }
+  .method-img-block-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,0.2);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .method-img-block-inner svg { opacity: 0.2; }
+  .method-visual-tag {
+    position: absolute;
+    bottom: -16px;
+    right: 24px;
+    background: var(--green);
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  /* ─────────────────────────────────────────
+     5. FAQ
+  ───────────────────────────────────────── */
+  .faq {
+    padding: 96px 48px;
+    background: var(--white);
+  }
+  .faq-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .faq-left {}
+  .faq-left h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 2.8vw, 36px);
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .faq-left p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 28px;
+  }
+  .faq-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--dark);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--green);
+    padding-bottom: 2px;
+    transition: color 0.15s;
+  }
+  .faq-contact-link:hover { color: #007A50; }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  .faq-question h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--dark);
+    line-height: 1.4;
+    flex: 1;
+  }
+  .faq-item.open .faq-question h3 { font-weight: 600; }
+  .faq-toggle {
+    width: 28px; height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s, transform 0.25s;
+    line-height: 1;
+  }
+  .faq-item.open .faq-toggle {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: var(--green);
+    transform: rotate(45deg);
+  }
+  .faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+  }
+  .faq-item.open .faq-answer {
+    grid-template-rows: 1fr;
+  }
+  .faq-answer-inner { overflow: hidden; }
+  .faq-answer p {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.72;
+    padding-bottom: 20px;
+  }
+
+  /* ─────────────────────────────────────────
+     6. ARTICLES ASSOCIÉS
+  ───────────────────────────────────────── */
+  .articles {
+    background: var(--dark);
+    padding: 80px 48px;
+  }
+  .articles-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+  .articles-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 48px;
+    gap: 24px;
+  }
+  .articles-top h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.2;
+    max-width: 480px;
+  }
+  .link-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: gap 0.15s;
+  }
+  .link-all:hover { gap: 14px; }
+  .link-all span { display: inline-block; width: 24px; height: 1.5px; background: var(--green); }
+
+  .articles-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .article-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 0;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    text-decoration: none;
+    transition: padding-left 0.2s;
+  }
+  .article-row:last-child { border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .article-row:hover { padding-left: 8px; }
+  .article-row:hover .article-row-title { color: var(--green); }
+  .article-row:hover .article-row-link { color: var(--green); }
+  .article-row-left { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .article-row-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+  .article-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--green);
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+  .article-row-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.3;
+    transition: color 0.2s;
+  }
+  .article-row-link {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+  .article-row-link span { display: inline-block; width: 24px; height: 1px; background: currentColor; }
+
+  /* ─────────────────────────────────────────
+     7. AUTRES SERVICES
+  ───────────────────────────────────────── */
+  .other-services {
+    padding: 96px 48px;
+    background: var(--off-white);
+    border-top: 1px solid var(--border);
+  }
+  .other-services-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+  .other-services-header {
+    margin-bottom: 48px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .other-services-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 2.8vw, 34px);
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 26px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--green);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.25s ease;
+  }
+  .service-card:hover {
+    border-color: rgba(0,28,33,0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,28,33,0.07);
+  }
+  .service-card:hover::before { transform: scaleY(1); }
+  .service-card-icon {
+    width: 40px; height: 40px;
+    background: var(--off-white);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark);
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .service-card:hover .service-card-icon { background: #E6FFF4; }
+  .service-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.35;
+    flex: 1;
+  }
+  .service-card p {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .service-card-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: 4px;
+    transition: gap 0.15s, color 0.15s;
+  }
+  .service-card:hover .service-card-link { color: #007A50; gap: 10px; }
+
+  /* ─────────────────────────────────────────
+     FOOTER
+  ───────────────────────────────────────── */
+  footer {
+    background: var(--dark);
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--green); }
+  .footer-copy { font-size: 12.5px; color: rgba(255,255,255,0.3); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAV
+════════════════════════════════════════ -->
+<nav>
+  <a href="#" class="nav-logo">
+    VISEO
+    <span class="nav-logo-sep"></span>
+    <small>Positive<br>Digital<br>Makers</small>
+  </a>
+  <div class="nav-links">
+    <a href="#">Insights</a>
+    <a href="#" class="active">Services</a>
+    <a href="#">Secteurs</a>
+    <a href="#">À propos</a>
+    <a href="#">Actualités</a>
+    <a href="#">Carrières</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-lang">FR ▾</div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     1. HERO
+════════════════════════════════════════ -->
+<div class="breadcrumb">
+  <a href="#">Accueil</a>
+  <span>›</span>
+  <a href="#">Services</a>
+  <span>›</span>
+  Gestion des données, IA &amp; Cloud Data
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Data Analytics &amp; AI</div>
+      <h1>Faites de la gestion des données un atout stratégique pour votre entreprise</h1>
+      <div class="hero-ctas">
+        <a href="#" class="btn-primary">Parler à un expert →</a>
+        <a href="#" class="btn-ghost">Découvrir nos offres</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hero-card-label">Contexte</div>
+        <p>La donnée est au cœur de toutes les considérations. Son exploitation permet aux organisations de rester compétitives, d'anticiper les besoins clients et d'identifier de nouveaux leviers de croissance.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Challenge</div>
+        <p>En tant que CDO, vous devez piloter l'intégration des technologies data tout en gérant les enjeux éthiques, sécuritaires et culturels qu'implique une organisation data-driven.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">50<em>+</em></div>
+      <div class="hero-stat-label">projets data déployés<br>en production</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">12<em>+</em></div>
+      <div class="hero-stat-label">ans d'expertise<br>data & IA</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">3</div>
+      <div class="hero-stat-label">cloud hyperscalers<br>certifiés (Azure, GCP, AWS)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num"><em>#1</em></div>
+      <div class="hero-stat-label">Microsoft IA Partner<br>of the Year France 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     2. PRÉSENTATION SERVICE
+════════════════════════════════════════ -->
+<section class="presentation">
+  <div class="presentation-inner">
+    <div class="presentation-text">
+      <div class="section-eyebrow">Notre approche</div>
+      <h2>VISEO élève la gestion de la donnée au cœur de votre stratégie d'entreprise</h2>
+      <p>Adoptez une vision data-driven grâce à la conception, la mise en œuvre et l'exécution d'une architecture de données fonctionnelles.</p>
+      <p>Votre habilité à gérer la masse de données et à les exploiter comme un avantage concurrentiel majeur — pouvant même constituer une source de revenus si exploitées intelligemment — dépend de votre capacité à construire un plan stratégique solide et à mettre en œuvre des politiques de sécurité, de conformité et de gouvernance des données. Nos experts vous aident à la fois à définir vos objectifs, à identifier et exploiter les données les plus pertinentes et à vous équiper des meilleurs outils pour en tirer de réels bénéfices opérationnels et stratégiques.</p>
+      <div class="badge-partner">
+        <div class="badge-icon">★</div>
+        <span><strong>Partenaire IA de l'année 2024</strong> par Microsoft France — VISEO récompensé pour son excellence en matière d'IA</span>
+      </div>
+    </div>
+    <div class="presentation-visual">
+      <div class="img-block">
+        <div class="img-block-inner">
+          <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span>Illustration service</span>
+        </div>
+      </div>
+      <div class="presentation-visual-tag">Data &amp; IA · Cloud · Gouvernance</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     3. SOUS-SERVICES (ACCORDION)
+════════════════════════════════════════ -->
+<section class="offers">
+  <div class="offers-inner">
+    <div class="offers-header">
+      <h2>Nous vous aidons à mettre en œuvre votre stratégie de gestion et d'exploitation des données</h2>
+      <p class="offers-header-right">De la stratégie à l'opérationnel, chaque offre est conçue pour s'intégrer à votre existant et générer de la valeur à chaque étape de la maturité data de votre organisation.</p>
+    </div>
+
+    <div class="offers-body">
+
+      <!-- Image fixe à gauche -->
+      <div class="offers-image">
+        <img src="https://www.viseo.com/wp-content/uploads/2024/07/2dedb836-5792-48ce-87a4-0f8cc9aead4a-HumansIndividualDigitalMakers306x30623-528x0-c-default.webp" alt="VISEO Digital Makers" />
+      </div>
+
+      <!-- Dépliables à droite -->
+      <div class="offers-list">
+
+        <div class="offer-item open">
+          <div class="offer-header" onclick="toggleOffer(this)">
+            <span class="offer-num">01</span>
+            <span class="offer-title">Cadrage global / Schéma Directeur / Road Map</span>
+            <span class="offer-arrow">+</span>
+          </div>
+          <div class="offer-body">
+            <div class="offer-body-inner">
+              <div class="offer-body-content">
+                <div class="offer-body-text">
+                  Nous définissons avec vous la feuille de route data adaptée à vos ambitions et à la maturité réelle de votre organisation. Cela inclut l'audit de l'existant, la définition des domaines prioritaires, le chiffrage des business cases et la conception d'un plan de transformation séquencé sur 12 à 36 mois.
+                  <ul>
+                    <li>Audit de maturité data (infrastructure, usages, compétences)</li>
+                    <li>Définition des cas d'usage prioritaires et business cases</li>
+                    <li>Architecture cible et choix technologiques</li>
+                    <li>Feuille de route et plan de transformation</li>
+                  </ul>
+                </div>
+                <a href="#" class="offer-link">En savoir plus →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-item">
+          <div class="offer-header" onclick="toggleOffer(this)">
+            <span class="offer-num">02</span>
+            <span class="offer-title">Data Management</span>
+            <span class="offer-arrow">+</span>
+          </div>
+          <div class="offer-body">
+            <div class="offer-body-inner">
+              <div class="offer-body-content">
+                <div class="offer-body-text">
+                  Conception et mise en œuvre des pipelines de données, des plateformes d'intégration (iPaaS, ELT/ETL) et des architectures lakehouse ou data mesh. Nos ingénieurs data garantissent la disponibilité, la fraîcheur et la fiabilité des données à l'échelle.
+                  <ul>
+                    <li>Architecture data platform (Lakehouse, Data Mesh, Medallion)</li>
+                    <li>Pipelines et orchestration (Databricks, Azure Data Factory, dbt)</li>
+                    <li>Intégration applicative et iPaaS (Boomi, MuleSoft)</li>
+                  </ul>
+                </div>
+                <a href="#" class="offer-link">En savoir plus →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-item">
+          <div class="offer-header" onclick="toggleOffer(this)">
+            <span class="offer-num">03</span>
+            <span class="offer-title">Data Gouvernance &amp; MDM</span>
+            <span class="offer-arrow">+</span>
+          </div>
+          <div class="offer-body">
+            <div class="offer-body-inner">
+              <div class="offer-body-content">
+                <div class="offer-body-text">
+                  Mise en place des politiques, processus et outils pour garantir la qualité, la traçabilité et la conformité des données. Un référentiel de données maîtres (MDM) pour une vision unique et fiable de vos entités clés.
+                  <ul>
+                    <li>Data catalog et glossaire métier</li>
+                    <li>Master Data Management (Stibo, Reltio, Azure Purview)</li>
+                    <li>Data Quality &amp; lineage automatisé</li>
+                    <li>Conformité RGPD et traçabilité IA</li>
+                    <li>Politique de sécurité et d'accès aux données</li>
+                  </ul>
+                </div>
+                <a href="#" class="offer-link">En savoir plus →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-item">
+          <div class="offer-header" onclick="toggleOffer(this)">
+            <span class="offer-num">04</span>
+            <span class="offer-title">Cloud Data Solution</span>
+            <span class="offer-arrow">+</span>
+          </div>
+          <div class="offer-body">
+            <div class="offer-body-inner">
+              <div class="offer-body-content">
+                <div class="offer-body-text">
+                  Conception et déploiement de plateformes data cloud sur Azure, GCP ou AWS. Nos architectes certifiés vous guident dans le choix des technologies et la migration vers des environnements cloud natifs performants et sécurisés.
+                  <ul>
+                    <li>Azure Synapse, Databricks, BigQuery, Redshift</li>
+                    <li>Migration et modernisation des data warehouses</li>
+                    <li>Architecture cloud-native et multi-cloud</li>
+                  </ul>
+                </div>
+                <a href="#" class="offer-link">En savoir plus →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-item">
+          <div class="offer-header" onclick="toggleOffer(this)">
+            <span class="offer-num">05</span>
+            <span class="offer-title">@ccelerator4</span>
+            <span class="offer-arrow">+</span>
+          </div>
+          <div class="offer-body">
+            <div class="offer-body-inner">
+              <div class="offer-body-content">
+                <div class="offer-body-text">
+                  Accélérateur de projets data et IA conçu pour raccourcir le délai entre l'idée et la valeur. Grâce à des assets, frameworks et accélérateurs propriétaires, nous réduisons les phases de conception et de déploiement pour livrer plus vite.
+                </div>
+                <a href="#" class="offer-link">En savoir plus →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-item">
+          <div class="offer-header" onclick="toggleOffer(this)">
+            <span class="offer-num">06</span>
+            <span class="offer-title">Data Analytics</span>
+            <span class="offer-arrow">+</span>
+          </div>
+          <div class="offer-body">
+            <div class="offer-body-inner">
+              <div class="offer-body-content">
+                <div class="offer-body-text">
+                  Conception et déploiement de solutions de reporting, de dashboards temps réel et d'outils de self-service analytics qui donnent aux équipes métiers l'autonomie pour exploiter la donnée au quotidien (Power BI, Tableau, Looker).
+                </div>
+                <a href="#" class="offer-link">En savoir plus →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-item">
+          <div class="offer-header" onclick="toggleOffer(this)">
+            <span class="offer-num">07</span>
+            <span class="offer-title">Datascience, Machine Learning et Intelligence Artificielle</span>
+            <span class="offer-arrow">+</span>
+          </div>
+          <div class="offer-body">
+            <div class="offer-body-inner">
+              <div class="offer-body-content">
+                <div class="offer-body-text">
+                  Du prototype au déploiement en production : conception de solutions RAG, fine-tuning de LLM, développement d'agents IA et MLOps. Nous industrialisons vos cas d'usage IA avec une approche rigoureuse sur la qualité, l'explicabilité et la conformité réglementaire.
+                </div>
+                <a href="#" class="offer-link">En savoir plus →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-item">
+          <div class="offer-header" onclick="toggleOffer(this)">
+            <span class="offer-num">08</span>
+            <span class="offer-title">Centre de service (CDS)</span>
+            <span class="offer-arrow">+</span>
+          </div>
+          <div class="offer-body">
+            <div class="offer-body-inner">
+              <div class="offer-body-content">
+                <div class="offer-body-text">
+                  Un centre de service managé pour assurer la maintenance évolutive, le monitoring et le support de vos plateformes data en production. Disponibilité 24/7, SLA garantis, équipe dédiée avec montée en compétence continue.
+                </div>
+                <a href="#" class="offer-link">En savoir plus →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-item">
+          <div class="offer-header" onclick="toggleOffer(this)">
+            <span class="offer-num">09</span>
+            <span class="offer-title">Data Academy</span>
+            <span class="offer-arrow">+</span>
+          </div>
+          <div class="offer-body">
+            <div class="offer-body-inner">
+              <div class="offer-body-content">
+                <div class="offer-body-text">
+                  Programmes de formation sur mesure pour vos équipes data, métiers et management — de l'initiation à la data culture jusqu'aux certifications cloud et IA avancées. Formats disponibles : présentiel, e-learning, learning expeditions.
+                </div>
+                <a href="#" class="offer-link">En savoir plus →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /offers-list -->
+    </div><!-- /offers-body -->
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     4. MÉTHODE D'ACCOMPAGNEMENT
+════════════════════════════════════════ -->
+<section class="method">
+  <div class="method-inner">
+    <div class="method-grid">
+      <div class="method-left">
+        <div class="section-eyebrow" style="color:var(--green);">Notre méthode</div>
+        <h2>Une approche pragmatique, du diagnostic à la valeur</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet consectetur adipisci velit, sed quia non numquam eius modi tempora incidunt.</p>
+        <div class="method-cta">
+          <a href="#" class="btn-primary">Échanger avec un expert</a>
+        </div>
+      </div>
+
+      <div class="method-visual">
+        <div class="method-img-block">
+          <div class="method-img-block-inner">
+            <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span>Illustration méthode</span>
+          </div>
+        </div>
+        <div class="method-visual-tag">Notre accompagnement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     5. FAQ
+════════════════════════════════════════ -->
+<section class="faq">
+  <div class="faq-inner">
+    <div class="faq-left">
+      <div class="section-eyebrow">FAQ</div>
+      <h2>Questions fréquentes</h2>
+      <p>Vous avez une question spécifique à votre contexte ? Nos experts sont disponibles pour un échange sans engagement.</p>
+      <a href="#" class="faq-contact-link">Contacter un expert →</a>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item open">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Par où commencer quand on n'a pas de stratégie data définie ?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Nous recommandons de commencer par un Discovery Sprint de deux semaines. L'objectif est d'auditer rapidement la situation existante (qualité des données, architecture technique, usages métiers, compétences internes) et d'identifier deux ou trois cas d'usage prioritaires avec des business cases chiffrés. C'est une étape à faible risque qui permet de prendre des décisions d'investissement sur la base de données réelles plutôt que d'hypothèses.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Quelles technologies cloud utilisez-vous et pouvez-vous travailler avec notre stack existante ?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>VISEO est certifié sur les trois hyperscalers majeurs (Azure, GCP, AWS) et travaille avec un large écosystème de partenaires data (Databricks, Snowflake, dbt, Boomi, MuleSoft, Stibo, etc.). Nous adoptons par principe une approche cloud-agnostic et travaillons toujours à partir de votre existant. Notre objectif est de maximiser la valeur des investissements déjà réalisés, pas de les remplacer.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Comment garantissez-vous la conformité RGPD et EU AI Act dans vos projets ?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>La conformité est intégrée dès la phase de conception (Privacy by Design). Chaque projet inclut une analyse de risque, la mise en place de mécanismes de traçabilité et d'explicabilité, et la documentation nécessaire pour répondre aux exigences de l'EU AI Act pour les systèmes à risque modéré ou élevé. Nous travaillons en étroite collaboration avec les DPO et équipes juridiques de nos clients.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Quel est le délai moyen pour voir les premiers résultats d'un projet IA ?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Sur les cas d'usage bien définis (assistance agent, automatisation documentaire, analyse de verbatims), un premier Proof of Concept fonctionnel peut être livré en 6 à 8 semaines. La mise en production complète, avec intégration aux systèmes et conduite du changement, prend généralement 3 à 6 mois selon la complexité du périmètre et la maturité des données disponibles.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h3>Proposez-vous des formations pour nos équipes internes ?</h3>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <p>Oui, notre Data Academy propose des programmes sur mesure adaptés à chaque profil — de la sensibilisation à la data culture pour les managers jusqu'aux formations techniques avancées (data engineering, MLOps, prompt engineering) pour vos équipes IT. Les formats sont flexibles : présentiel, e-learning, hackathons internes ou learning expeditions chez nos clients de référence.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     6. ARTICLES ASSOCIÉS
+════════════════════════════════════════ -->
+<section class="articles">
+  <div class="articles-inner">
+    <div class="articles-top">
+      <h2>Ressources &amp; insights Data</h2>
+      <a href="#" class="link-all">Voir toutes les ressources <span></span></a>
+    </div>
+    <div class="articles-list">
+
+      <a href="#" class="article-row">
+        <div class="article-row-left">
+          <div class="article-row-meta">
+            <span class="article-tag">Data &amp; IA</span>
+            9 MARS 2026
+          </div>
+          <div class="article-row-title">RAG vs Fine-tuning&nbsp;: quelle stratégie pour vos LLM d'entreprise&nbsp;?</div>
+        </div>
+        <div class="article-row-link">En savoir plus <span></span></div>
+      </a>
+
+      <a href="#" class="article-row">
+        <div class="article-row-left">
+          <div class="article-row-meta">
+            <span class="article-tag">Cloud</span>
+            18 FÉVRIER 2026
+          </div>
+          <div class="article-row-title">SAP BW vers Azure Synapse&nbsp;: retour d'expérience sur une migration à grande échelle</div>
+        </div>
+        <div class="article-row-link">En savoir plus <span></span></div>
+      </a>
+
+      <a href="#" class="article-row">
+        <div class="article-row-left">
+          <div class="article-row-meta">
+            <span class="article-tag">Gouvernance</span>
+            5 FÉVRIER 2026
+          </div>
+          <div class="article-row-title">EU AI Act&nbsp;: ce que les entreprises doivent préparer dès maintenant pour leurs projets IA</div>
+        </div>
+        <div class="article-row-link">En savoir plus <span></span></div>
+      </a>
+
+      <a href="#" class="article-row">
+        <div class="article-row-left">
+          <div class="article-row-meta">
+            21 JANVIER 2026
+          </div>
+          <div class="article-row-title">Guide iPaaS 2026&nbsp;: choisir la bonne plateforme d'intégration pour votre écosystème data</div>
+        </div>
+        <div class="article-row-link">En savoir plus <span></span></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     7. AUTRES SERVICES
+════════════════════════════════════════ -->
+<section class="other-services">
+  <div class="other-services-inner">
+    <div class="other-services-header">
+      <h2>Nos autres expertises</h2>
+      <a href="#" class="link-all" style="color:var(--dark); border-bottom:1.5px solid var(--green); padding-bottom:2px; text-decoration:none; font-size:13.5px; font-weight:600; display:inline-flex; align-items:center; gap:8px;">Tous nos services →</a>
+    </div>
+    <div class="services-grid">
+
+      <a href="#" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+        </div>
+        <h3>Modern ERP Cloud System</h3>
+        <p>Déploiement et migration SAP, Oracle, Microsoft Dynamics. Transformation des processus finance, supply chain et RH en environnement cloud.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="#" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Customer Experience</h3>
+        <p>Salesforce, Microsoft Dynamics 365. Unification de la vision client et transformation des parcours omnicanaux pour maximiser la satisfaction et la fidélisation.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="#" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Finance Transformation</h3>
+        <p>Modernisation des processus finance, reporting réglementaire et consolidation. SAP S/4HANA Finance, Oracle Cloud ERP et automatisation des clôtures.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="#" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3>Custom Development</h3>
+        <p>Développement d'applications sur mesure, APIs et intégrations spécifiques. Architecture microservices, DevOps et livraison continue pour des solutions évolutives.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="#" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3>Supply Chain Management</h3>
+        <p>Optimisation des chaînes d'approvisionnement, planification de la demande et visibilité end-to-end grâce à SAP IBP, Oracle SCM et solutions IA dédiées.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="#" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Modernisation des plateformes de trading et Murex</h3>
+        <p>Implémentation, migration et optimisation de Murex MX.3. Gestion des risques, comptabilité et front-to-back pour les institutions financières.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="#" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </div>
+        <h3>Gestion des Applications et Maintenance Évolutive</h3>
+        <p>TMA, MCO et AMS sur vos applications critiques. Centres de service VISEO avec SLA garantis, équipes dédiées et amélioration continue.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+      <a href="#" class="service-card">
+        <div class="service-card-icon">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Cybersécurité</h3>
+        <p>Audit, architecture sécurisée, gestion des identités (IAM/PAM) et conformité réglementaire. Sécurisation des environnements cloud, on-premise et hybrides.</p>
+        <div class="service-card-link">Découvrir →</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">VISEO</div>
+  <div class="footer-links">
+    <a href="#">Mentions légales</a>
+    <a href="#">Politique de confidentialité</a>
+    <a href="#">Cookies</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 VISEO Global. Tous droits réservés.</div>
+</footer>
+
+<script>
+  function toggleOffer(header) {
+    const item = header.closest('.offer-item');
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.offer-item').forEach(i => i.classList.remove('open'));
+    // Open clicked if was closed
+    if (!isOpen) item.classList.add('open');
+  }
+
+  function toggleFaq(question) {
+    const item = question.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>

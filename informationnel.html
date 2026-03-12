@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comment l'IA Générative Réinvente la Relation Client — VISEO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #001C21;
+    --green: #3DFFA0;
+    --green-hover: #00E882;
+    --white: #FFFFFF;
+    --off-white: #F7F8F6;
+    --text: #1A1A1A;
+    --text-muted: #6B7280;
+    --border: #E5E7EB;
+    --nav-height: 64px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--dark);
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    gap: 40px;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    letter-spacing: 2px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .nav-logo span {
+    display: inline-block;
+    width: 1px;
+    height: 18px;
+    background: rgba(255,255,255,0.3);
+    margin: 0 12px;
+    vertical-align: middle;
+  }
+  .nav-logo small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.2;
+    display: inline-block;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 400;
+    padding: 6px 14px;
+    border-radius: 4px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links .active {
+    background: var(--green);
+    color: var(--dark);
+    font-weight: 600;
+    border-radius: 100px;
+    padding: 5px 14px;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .nav-lang {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  /* ── DARK HERO WRAPPER ── */
+  .hero-wrap {
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-wrap::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    left: -80px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0,120,180,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    padding: 14px 48px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.45);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .breadcrumb a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.15s; }
+  .breadcrumb a:hover { color: rgba(255,255,255,0.85); }
+  .breadcrumb span { color: rgba(255,255,255,0.2); }
+
+  /* ── ABOVE THE FOLD ── */
+  .article-header {
+    padding: 48px 48px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .category-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--green);
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+  }
+
+  .article-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    line-height: 1.18;
+    color: var(--white);
+    max-width: 760px;
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.5);
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .article-meta .author { color: rgba(255,255,255,0.9); font-weight: 500; }
+  .article-meta .dot { width: 4px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 50%; flex-shrink: 0; }
+
+  /* ── TLDR BLOCK ── */
+  .tldr-block {
+    background: transparent;
+    padding: 36px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .tldr-left {}
+
+  .tldr-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tldr-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--green);
+  }
+
+  .tldr-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tldr-points li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.55;
+  }
+  .tldr-points li::before {
+    content: '→';
+    color: var(--green);
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .tldr-cta {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+  .tldr-cta p {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.5);
+    max-width: 160px;
+  }
+
+  .btn-green {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 12px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn-green:hover { background: var(--green-hover); transform: translateY(-1px); }
+
+  /* ── CONTENT LAYOUT ── */
+  .content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 60px;
+    padding: 56px 48px 80px;
+    align-items: start;
+  }
+
+  /* ── ARTICLE BODY ── */
+  .article-body {}
+
+  .article-body p {
+    font-size: 16.5px;
+    line-height: 1.78;
+    color: #2C2C2C;
+    margin-bottom: 24px;
+  }
+  .article-body p:first-child {
+    font-size: 18px;
+    color: #1A1A1A;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  .article-body h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--dark);
+    margin: 48px 0 20px;
+    line-height: 1.25;
+    padding-top: 8px;
+  }
+  .article-body h2:first-child { margin-top: 0; }
+
+  .article-body h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 32px 0 14px;
+    letter-spacing: -0.2px;
+  }
+
+  .article-body ul, .article-body ol {
+    margin: 8px 0 24px 0;
+    padding-left: 0;
+    list-style: none;
+  }
+  .article-body ul li, .article-body ol li {
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: #2C2C2C;
+    padding: 6px 0 6px 28px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  .article-body ul li:last-child, .article-body ol li:last-child { border-bottom: none; }
+  .article-body ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+  }
+  .article-body ol { counter-reset: ol-counter; }
+  .article-body ol li::before {
+    counter-increment: ol-counter;
+    content: counter(ol-counter) '.';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    background: none;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+  }
+
+  /* Image placeholder */
+  .img-placeholder {
+    width: 100%;
+    aspect-ratio: 16/7;
+    background: linear-gradient(135deg, #001C21 0%, #003845 50%, #001C21 100%);
+    border-radius: 6px;
+    margin: 36px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.25);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+  }
+  .img-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(255,255,255,0.02) 20px,
+      rgba(255,255,255,0.02) 40px
+    );
+  }
+  .img-placeholder-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+  }
+  .img-placeholder-inner svg { opacity: 0.3; }
+
+  /* Table */
+  .table-wrapper {
+    overflow-x: auto;
+    margin: 32px 0;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+  }
+  thead {
+    background: var(--dark);
+    color: var(--white);
+  }
+  thead th {
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+  }
+  thead th:first-child { border-radius: 5px 0 0 0; }
+  thead th:last-child { border-radius: 0 5px 0 0; }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:nth-child(even) { background: var(--off-white); }
+  tbody tr:hover { background: #EEF9F4; }
+  tbody td { padding: 13px 18px; line-height: 1.5; color: #2C2C2C; }
+  .td-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+  .td-tag.high { background: #D1FAE5; color: #065F46; }
+  .td-tag.mid { background: #FEF3C7; color: #92400E; }
+  .td-tag.low { background: #FEE2E2; color: #991B1B; }
+
+  /* Mid-article CTA */
+  .mid-cta {
+    background: var(--dark);
+    border-radius: 8px;
+    padding: 36px 40px;
+    margin: 48px 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: center;
+  }
+  .mid-cta-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+  .mid-cta h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .mid-cta p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    align-self: start;
+  }
+
+  .sidebar-sticky {
+    position: sticky;
+    top: calc(var(--nav-height) + 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .sidebar-block {
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  /* TOC */
+  .toc {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .toc-header {
+    padding: 14px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    background: var(--off-white);
+  }
+  .toc-list {
+    list-style: none;
+    padding: 12px 0;
+  }
+  .toc-list li a {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 18px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.15s, background 0.15s;
+    line-height: 1.4;
+  }
+  .toc-list li a:hover { color: var(--dark); background: var(--off-white); }
+  .toc-list li a .toc-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--dark);
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .toc-list li.sub a { padding-left: 46px; font-size: 12.5px; }
+  .toc-list li.active a { color: var(--dark); font-weight: 500; }
+
+  /* Ebook CTA */
+  .ebook-cta {
+    background: var(--dark);
+    border-radius: 6px;
+    padding: 24px 22px;
+  }
+  .ebook-cover {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 4px;
+    margin-bottom: 18px;
+    background: linear-gradient(145deg, #002E38 0%, #00485A 40%, #003040 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(61,255,160,0.15);
+  }
+  .ebook-cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 18px,
+      rgba(255,255,255,0.02) 18px, rgba(255,255,255,0.02) 36px
+    );
+  }
+  .ebook-cover-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+  }
+  .ebook-cover-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--green);
+    font-weight: 400;
+  }
+  .ebook-cover-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--white);
+    line-height: 1.3;
+    font-weight: 400;
+  }
+  .ebook-cover-bar {
+    width: 32px;
+    height: 2px;
+    background: var(--green);
+    margin: 4px 0;
+  }
+  .ebook-cover-sub {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .ebook-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ebook-label::before {
+    content: '';
+    width: 16px;
+    height: 2px;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+  .ebook-cta h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .ebook-cta p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 20px;
+    line-height: 1.55;
+  }
+  .btn-green-outline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1.5px solid var(--green);
+    color: var(--green);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px 18px;
+    border-radius: 4px;
+    text-decoration: none;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    width: 100%;
+  }
+  .btn-green-outline:hover { background: var(--green); color: var(--dark); }
+
+  /* Share */
+  .share-block {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .share-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .share-icons {
+    display: flex;
+    gap: 8px;
+  }
+  .share-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    flex-shrink: 0;
+  }
+  .share-icon:hover { transform: translateY(-2px); }
+  .share-icon.linkedin:hover { background: #0A66C2; border-color: #0A66C2; }
+  .share-icon.linkedin:hover svg { fill: white; }
+  .share-icon.twitter:hover { background: #000; border-color: #000; }
+  .share-icon.twitter:hover svg { fill: white; }
+  .share-icon.copy:hover { background: var(--dark); border-color: var(--dark); }
+  .share-icon.copy:hover svg { stroke: var(--green); }
+
+  /* ── AUTHOR BLOCK ── */
+  .author-block {
+    background: var(--off-white);
+    border-top: 1px solid var(--border);
+    padding: 64px 48px;
+  }
+  .author-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .author-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--dark) 0%, #004D5E 100%);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--green);
+  }
+  .author-info {}
+  .author-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .author-title {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  .author-bio {
+    font-size: 15px;
+    color: #3C3C3C;
+    line-height: 1.65;
+    max-width: 680px;
+    margin-bottom: 16px;
+  }
+  .author-linkedin {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0A66C2;
+    text-decoration: none;
+  }
+  .author-linkedin:hover { text-decoration: underline; }
+
+  /* ── RELATED ARTICLES ── */
+  .related-section {
+    background: var(--dark);
+    padding: 64px 48px 72px;
+  }
+  .related-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 48px;
+    line-height: 1.15;
+  }
+
+  .related-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .related-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .related-row:last-child { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .related-row:hover .related-row-title { color: var(--green); }
+  .related-row:hover .related-row-link { color: var(--green); }
+  .related-row-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .related-row-date {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .related-row-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--green);
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+  .related-row-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.3;
+    transition: color 0.2s;
+  }
+  .related-row-link {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.45);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+  .related-row-link span { display: inline-block; width: 28px; height: 1px; background: currentColor; }
+
+  .related-see-all {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+  }
+  .related-see-all a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .related-see-all a:hover { color: var(--green); }
+  .related-see-all-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(61,255,160,0.15);
+    border: 1px solid rgba(61,255,160,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+    font-size: 16px;
+    transition: background 0.2s;
+  }
+  .related-see-all a:hover .related-see-all-btn { background: var(--green); color: var(--dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+  .footer-links a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--green); }
+  .footer-copy {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    VISEO
+    <span></span>
+    <small>Positive<br>Digital<br>Makers</small>
+  </a>
+  <div class="nav-links">
+    <a href="#">Services</a>
+    <a href="#">Industries</a>
+    <a href="#">Expertises</a>
+    <a href="#" class="active">Insights</a>
+    <a href="#">À propos</a>
+    <a href="#">Carrières</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-lang">FR ▾</div>
+  </div>
+</nav>
+
+<!-- DARK HERO -->
+<div class="hero-wrap">
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="#">Accueil</a>
+  <span>›</span>
+  <a href="#">Insights</a>
+  <span>›</span>
+  <a href="#">Transformation Digitale</a>
+  <span>›</span>
+  Comment l'IA Générative Réinvente la Relation Client
+</div>
+
+<!-- ABOVE THE FOLD -->
+<div class="article-header">
+  <div class="category-tag">Transformation Digitale</div>
+  <h1 class="article-title">Comment l'IA Générative Réinvente la Relation Client&nbsp;: Enjeux et Opportunités pour les Entreprises</h1>
+  <div class="article-meta">
+    <span class="author">Marie Dupont</span>
+    <span class="dot"></span>
+    <span>9 mars 2026</span>
+    <span class="dot"></span>
+    <span>8 min de lecture</span>
+  </div>
+</div>
+
+<!-- TLDR BLOCK -->
+<div class="tldr-block">
+  <div class="tldr-left">
+    <div class="tldr-label">En résumé</div>
+    <ul class="tldr-points">
+      <li>L'IA générative réduit de 40 % le temps de traitement des demandes clients en automatisant les réponses de premier niveau, tout en maintenant une qualité de service élevée.</li>
+      <li>Les entreprises qui adoptent ces technologies dès maintenant bénéficient d'un avantage concurrentiel durable, notamment sur la personnalisation à grande échelle et la réactivité omnicanale.</li>
+      <li>L'enjeu clé n'est pas technologique mais humain&nbsp;: réussir la conduite du changement et former les équipes pour une collaboration homme-machine efficace.</li>
+    </ul>
+  </div>
+  <div class="tldr-cta">
+    <p>Vous souhaitez accélérer votre transformation&nbsp;?</p>
+    <a href="#" class="btn-green">Parler à nos experts →</a>
+  </div>
+</div>
+
+</div><!-- /hero-wrap -->
+
+<!-- CONTENT LAYOUT -->
+<div class="content-wrapper">
+
+  <!-- ARTICLE BODY -->
+  <article class="article-body">
+
+    <p>La relation client est en pleine mutation. Depuis l'émergence des grands modèles de langage — GPT-4, Gemini, Claude — les entreprises de tous secteurs s'interrogent sur les implications concrètes de ces technologies pour leurs processus internes et leur expérience client. La promesse est immense&nbsp;: une personnalisation à l'échelle de millions d'interactions, une disponibilité 24h/24, et une cohérence de discours sans précédent.</p>
+
+    <h2 id="contexte">Un contexte de transformation accéléré</h2>
+    <p>En l'espace de deux ans, l'IA générative est passée du stade de curiosité technologique à celui d'outil stratégique pour les directions générales. Les études récentes montrent que 68&nbsp;% des grandes entreprises européennes ont initié au moins un projet pilote intégrant des LLM dans leurs processus clients en 2025. Ce chiffre est en hausse de 34 points par rapport à 2023.</p>
+    <p>La raison de cette adoption rapide est simple&nbsp;: les bénéfices sont mesurables. Des équipes de support qui traitent 3 fois plus de tickets par jour, des taux de satisfaction client en hausse de 18 points, des coûts opérationnels réduits de 25 à 35&nbsp;%. Mais derrière ces chiffres se cachent des projets complexes, souvent sous-estimés, qui nécessitent une approche structurée et une expertise solide en intégration système.</p>
+
+    <div class="img-placeholder">
+      <div class="img-placeholder-inner">
+        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        <span>Illustration — IA & Expérience Client</span>
+      </div>
+    </div>
+
+    <h2 id="cas-usage">Les cas d'usage les plus matures</h2>
+    <p>Parmi les applications les plus déployées en production, on retrouve trois grandes familles de cas d'usage. Chacune présente des niveaux de maturité, de ROI et de complexité d'intégration différents qu'il convient d'évaluer rigoureusement avant de se lancer.</p>
+
+    <ul>
+      <li><strong>L'assistance aux agents</strong> — Des modèles qui suggèrent des réponses en temps réel aux conseillers humains, réduisant la charge cognitive et le temps moyen de traitement.</li>
+      <li><strong>L'automatisation des workflows documentaires</strong> — Classification, résumé, extraction d'information structurée depuis des emails, tickets, formulaires et documents contractuels.</li>
+      <li><strong>La personnalisation conversationnelle</strong> — Des expériences sur mesure à grande échelle sur les canaux digitaux (chatbot, voicebot, self-service), avec une cohérence de ton et de message.</li>
+      <li><strong>L'analyse des verbatims clients</strong> — Détection automatique des motifs d'insatisfaction, catégorisation fine des irritants, alertes en temps réel pour les managers opérationnels.</li>
+      <li><strong>La génération de contenu opérationnel</strong> — Rédaction de FAQ, scripts de vente, emails de relance et propositions commerciales personnalisées à partir de données CRM.</li>
+    </ul>
+
+    <h3 id="priorites">Comment prioriser&nbsp;?</h3>
+    <p>La priorisation des cas d'usage doit s'appuyer sur trois critères&nbsp;: la valeur potentielle (gain de temps, satisfaction client, revenu), la faisabilité technique (qualité des données disponibles, intégration aux SI existants) et la gestion du risque (régulation, confidentialité, tolérance à l'erreur du cas d'usage). Chez VISEO, nous utilisons une matrice de maturité propriétaire qui permet d'objectiver ces choix en moins de deux semaines.</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Cas d'usage</th>
+            <th>Maturité marché</th>
+            <th>ROI estimé (12 mois)</th>
+            <th>Complexité SI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Assistance agent temps réel</td>
+            <td><span class="td-tag high">Élevée</span></td>
+            <td>+30 à +45 %</td>
+            <td><span class="td-tag mid">Moyenne</span></td>
+          </tr>
+          <tr>
+            <td>Automatisation documentaire</td>
+            <td><span class="td-tag high">Élevée</span></td>
+            <td>+25 à +40 %</td>
+            <td><span class="td-tag low">Faible</span></td>
+          </tr>
+          <tr>
+            <td>Chatbot conversationnel avancé</td>
+            <td><span class="td-tag mid">Moyenne</span></td>
+            <td>+20 à +35 %</td>
+            <td><span class="td-tag high">Élevée</span></td>
+          </tr>
+          <tr>
+            <td>Analyse verbatims & sentiments</td>
+            <td><span class="td-tag high">Élevée</span></td>
+            <td>+15 à +25 %</td>
+            <td><span class="td-tag low">Faible</span></td>
+          </tr>
+          <tr>
+            <td>Génération de contenu CRM</td>
+            <td><span class="td-tag mid">Moyenne</span></td>
+            <td>+10 à +20 %</td>
+            <td><span class="td-tag low">Faible</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="defis">Les défis à ne pas sous-estimer</h2>
+    <p>Si les bénéfices sont réels, les défis le sont tout autant. Le premier écueil est la qualité des données. Un LLM n'est performant que si les données sur lesquelles il s'appuie — bases de connaissances, historiques clients, CRM — sont structurées, à jour et accessibles via des API. Dans la réalité de nombreuses entreprises, cette condition n'est pas remplie dès le départ et nécessite un travail préalable de data governance qui peut s'étendre sur plusieurs mois.</p>
+
+    <!-- MID-ARTICLE CTA -->
+    <div class="mid-cta">
+      <div>
+        <div class="mid-cta-label">Notre expertise</div>
+        <h3>VISEO vous accompagne dans votre transformation IA & Data</h3>
+        <p>De la définition de la stratégie à la mise en production, nos équipes vous apportent méthode, expertise technique et conduite du changement pour des projets qui délivrent.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;">
+        <a href="#" class="btn-green">Découvrir nos services →</a>
+        <a href="#" style="font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;padding-left:4px;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Parler à un expert</a>
+      </div>
+    </div>
+
+    <p>Le deuxième défi concerne la gestion du changement. Introduire un copilote IA dans le quotidien d'un agent de service client ne se décrète pas. Cela demande de la formation, de l'accompagnement, et surtout de la confiance. Les équipes doivent comprendre comment le modèle fonctionne, quelles sont ses limites, et comment garder la main sur les interactions sensibles. Sans cette dimension humaine, les projets les plus aboutis techniquement se heurtent à des taux d'adoption catastrophiques.</p>
+    <p>Enfin, la question réglementaire ne doit pas être négligée. Le règlement européen sur l'IA (EU AI Act), entré en application en 2025, impose des obligations de transparence et de traçabilité sur les systèmes d'IA utilisés dans des contextes à risque modéré ou élevé — ce qui inclut de nombreux cas d'usage en relation client, notamment dans les secteurs bancaire, assurantiel et santé.</p>
+
+    <h2 id="approche">L'approche VISEO pour réussir votre projet</h2>
+    <p>Chez VISEO, nous avons développé une méthodologie itérative en trois temps pour accompagner nos clients dans leurs projets d'IA générative appliquée à la relation client. Cette approche s'appuie sur plus de 50 projets déployés en production depuis 2023, dans des secteurs aussi variés que la distribution, les services financiers, l'industrie manufacturière et le retail.</p>
+    <p>La première étape est le <em>Discovery Sprint</em>&nbsp;: en deux semaines, nos équipes cartographient les processus clients, identifient les cas d'usage prioritaires, évaluent la maturité des données et produisent une feuille de route priorisée avec des business cases chiffrés. C'est une étape à faible risque et à forte valeur ajoutée qui permet de prendre des décisions d'investissement sur la base de données réelles.</p>
+    <p>La deuxième étape est le <em>Proof of Concept Industriel</em>&nbsp;: en six à huit semaines, nous déployons un premier cas d'usage sur un périmètre délimité, avec des indicateurs de performance définis a priori. L'objectif est de valider les hypothèses, d'apprendre vite, et de construire la confiance des équipes métiers autour d'un succès concret et mesurable.</p>
+
+    <h2 id="conclusion">Conclusion&nbsp;: l'avantage du premier entrant</h2>
+    <p>L'IA générative n'est pas une mode passagère — c'est une rupture technologique de la même ampleur que l'arrivée du cloud ou du mobile. Les entreprises qui investissent maintenant dans la maîtrise de ces technologies, dans la qualité de leurs données et dans la montée en compétence de leurs équipes, construisent un avantage compétitif durable que leurs concurrents auront du mal à rattraper.</p>
+    <p>La question n'est donc plus de savoir si votre entreprise doit s'engager dans cette transformation, mais comment le faire de manière structurée, rapide et sécurisée. VISEO est là pour vous aider à franchir ce cap.</p>
+
+  </article>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- TOC — not sticky, scrolls away -->
+    <div class="toc">
+      <div class="toc-header">Sommaire</div>
+      <ul class="toc-list">
+        <li class="active"><a href="#contexte"><span class="toc-num">1</span>Un contexte de transformation accéléré</a></li>
+        <li><a href="#cas-usage"><span class="toc-num">2</span>Les cas d'usage les plus matures</a></li>
+        <li class="sub"><a href="#priorites">Comment prioriser&nbsp;?</a></li>
+        <li><a href="#defis"><span class="toc-num">3</span>Les défis à ne pas sous-estimer</a></li>
+        <li><a href="#approche"><span class="toc-num">4</span>L'approche VISEO</a></li>
+        <li><a href="#conclusion"><span class="toc-num">5</span>Conclusion</a></li>
+      </ul>
+    </div>
+
+    <!-- STICKY: Ebook CTA + Share -->
+    <div class="sidebar-sticky">
+
+      <!-- Ebook CTA -->
+      <div class="ebook-cta">
+        <!-- Book cover -->
+        <div class="ebook-cover">
+          <div class="ebook-cover-inner">
+            <div class="ebook-cover-logo">VISEO</div>
+            <div class="ebook-cover-bar"></div>
+            <div class="ebook-cover-title">Guide complet<br>IA & Transformation<br>Digitale</div>
+            <div class="ebook-cover-sub">Livre Blanc 2026</div>
+          </div>
+        </div>
+        <div class="ebook-label">Livre Blanc</div>
+        <h4>Guide complet&nbsp;: IA &amp; Transformation Digitale</h4>
+        <p>Frameworks, cas pratiques et retours d'expérience pour réussir vos projets IA en production.</p>
+        <a href="#" class="btn-green-outline">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Télécharger gratuitement
+        </a>
+      </div>
+
+      <!-- Share — horizontal icons -->
+      <div class="share-block">
+        <div class="share-label">Partager</div>
+        <div class="share-icons">
+          <a href="#" class="share-icon linkedin" title="Partager sur LinkedIn">
+            <svg width="15" height="15" fill="#0A66C2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" class="share-icon twitter" title="Partager sur X">
+            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <button class="share-icon copy" title="Copier le lien" onclick="navigator.clipboard.writeText(window.location.href);this.title='Copié !'">
+            <svg width="15" height="15" fill="none" stroke="#4B5563" stroke-width="2" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /sidebar-sticky -->
+
+  </aside>
+
+</div>
+
+<!-- AUTHOR BLOCK -->
+<section class="author-block">
+  <div class="author-inner">
+    <div class="author-avatar">M</div>
+    <div class="author-info">
+      <div class="author-name">Marie Dupont</div>
+      <div class="author-title">Senior Manager, Practice IA & Data — VISEO</div>
+      <p class="author-bio">Marie accompagne depuis 8 ans les directions générales et les équipes digitales dans leurs projets de transformation data-driven. Spécialisée en IA appliquée à l'expérience client, elle a piloté plus de 30 projets de déploiement en production dans des secteurs variés : retail, services financiers, industrie. Elle intervient régulièrement comme conférencière sur les forums de l'IA et de la transformation digitale.</p>
+      <a href="#" class="author-linkedin">
+        <svg width="16" height="16" fill="#0A66C2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        Voir le profil LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED ARTICLES -->
+<section class="related-section">
+  <div class="related-inner">
+    <h2 class="section-title">Ces contenus peuvent vous intéresser</h2>
+
+    <div class="related-list">
+
+      <a href="#" class="related-row">
+        <div class="related-row-left">
+          <div class="related-row-date">
+            <span class="related-row-tag">Data &amp; IA</span>
+            2 MARS 2026
+          </div>
+          <div class="related-row-title">RAG vs Fine-tuning&nbsp;: quelle stratégie choisir pour vos LLM d'entreprise&nbsp;?</div>
+        </div>
+        <div class="related-row-link">En savoir plus <span></span></div>
+      </a>
+
+      <a href="#" class="related-row">
+        <div class="related-row-left">
+          <div class="related-row-date">
+            18 FÉVRIER 2026
+          </div>
+          <div class="related-row-title">Migration vers Azure&nbsp;: les 5 erreurs qui ralentissent vos projets (et comment les éviter)</div>
+        </div>
+        <div class="related-row-link">En savoir plus <span></span></div>
+      </a>
+
+      <a href="#" class="related-row">
+        <div class="related-row-left">
+          <div class="related-row-date">
+            <span class="related-row-tag">Change Management</span>
+            5 FÉVRIER 2026
+          </div>
+          <div class="related-row-title">Conduite du changement à l'ère de l'IA&nbsp;: comment embarquer vraiment vos équipes</div>
+        </div>
+        <div class="related-row-link">En savoir plus <span></span></div>
+      </a>
+
+    </div>
+
+    <div class="related-see-all">
+      <a href="#">
+        <div class="related-see-all-btn">→</div>
+        Voir tous les articles
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">VISEO</div>
+  <div class="footer-links">
+    <a href="#">Mentions légales</a>
+    <a href="#">Politique de confidentialité</a>
+    <a href="#">Cookies</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 VISEO. Tous droits réservés.</div>
+</footer>
+
+<script>
+  // Active TOC on scroll
+  const headings = document.querySelectorAll('h2[id], h3[id]');
+  const tocLinks = document.querySelectorAll('.toc-list li');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        tocLinks.forEach(li => li.classList.remove('active'));
+        const active = document.querySelector(`.toc-list li a[href="#${entry.target.id}"]`);
+        if (active) active.closest('li').classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  headings.forEach(h => observer.observe(h));
+</script>
+
+</body>
+</html>
